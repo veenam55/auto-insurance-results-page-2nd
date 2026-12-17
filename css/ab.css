@@ -104,14 +104,6 @@
   }
 }
 
-.journey[data-version="b"] .journey-offer-strip {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
-}
-
 .journey-offer-strip-lead {
   flex: none;
 }
@@ -121,30 +113,6 @@
   height: 14px;
   object-fit: contain;
   flex: none;
-}
-
-.journey-offer-strip-note {
-  flex: none;
-  font-size: var(--fs-caption-sm);
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--muted);
-  text-align: left;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-
-@media (max-width: 720px) {
-  .journey[data-version="b"] .journey-offer-strip {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .journey-offer-strip-note {
-    white-space: normal;
-    padding-inline-start: 22px;
-  }
 }
 
 /* Version A — mobile recap strip sits below offer cards */
