@@ -1,0 +1,585 @@
+.journey-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--surface);
+}
+
+.journey-version-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface);
+}
+
+.journey-version-label {
+  font-size: var(--fs-caption-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.journey-chrome .journey-head {
+  position: static;
+}
+
+.journey-version-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.journey-version-toggle button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 16px;
+  min-width: 40px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--fs-caption-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.journey-version-toggle [data-set-version="final"] {
+  min-width: 52px;
+  padding-inline: 12px;
+}
+
+.journey-version-toggle button[aria-checked="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.journey-version-toggle button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.journey-offer-figures--cover .journey-offer-fact:first-child .journey-offer-figure,
+.journey-offer-figures--cover .journey-offer-figure--accent {
+  color: var(--headline-accent);
+}
+
+/* Desktop: Explore coverage beside How we compare (offers head) */
+.journey-offers-explore {
+  display: none;
+}
+
+.journey-offers-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-inline-start: auto;
+}
+
+@media (min-width: 641px) {
+  .journey[data-version="a"] .journey-offers-explore,
+  .journey[data-version="final"] .journey-offers-explore {
+    display: inline-flex;
+  }
+
+  .journey[data-version="a"] .journey-recap-strip,
+  .journey[data-version="final"] .journey-recap-strip {
+    display: none;
+  }
+
+  .journey-offers-head {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 720px) {
+  .journey-offer-figures--cover .journey-offer-figure {
+    font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
+
+.journey[data-version="b"] .journey-offer-strip {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.journey-offer-strip-lead {
+  flex: none;
+}
+
+.journey-offer-strip-mark {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex: none;
+}
+
+.journey-offer-strip-note {
+  flex: none;
+  font-size: var(--fs-caption-sm);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+  text-align: left;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .journey[data-version="b"] .journey-offer-strip {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .journey-offer-strip-note {
+    white-space: normal;
+    padding-inline-start: 22px;
+  }
+}
+
+/* Final — hide empty report-sub when Good to know callout is removed */
+.journey[data-version="final"] .journey-report-sub {
+  display: none;
+}
+
+/* Version A — mobile recap strip sits below offer cards */
+@media (max-width: 640px) {
+  .journey[data-version="a"] .journey-recap-strip,
+  .journey[data-version="final"] .journey-recap-strip {
+    padding-block: 18px;
+    margin-top: 18px;
+    margin-bottom: 0;
+    align-items: stretch;
+  }
+
+  .journey[data-version="a"] .journey-recap-facts:empty,
+  .journey[data-version="final"] .journey-recap-facts:empty {
+    display: none;
+  }
+
+  .journey[data-version="a"] .journey-recap-actions,
+  .journey[data-version="final"] .journey-recap-actions {
+    align-self: stretch;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  /* List "How we compare" is hidden on mobile — drop empty head gap so first card sits closer */
+  .journey-offers-head {
+    display: none;
+  }
+
+  .journey[data-version="a"] .journey-results,
+  .journey[data-version="final"] .journey-results {
+    margin-top: 0;
+  }
+
+  .journey[data-version="a"] .journey-offers,
+  .journey[data-version="final"] .journey-offers {
+    margin-top: 0;
+  }
+}
+
+/* Version B — coverage callout (desktop) */
+.journey[data-version="b"] .journey-report-sub {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+}
+
+.journey[data-version="b"] .journey-report-sub .journey-callout {
+  margin-bottom: 0;
+}
+
+/* B mobile uses A-style recap strip instead of the desktop callout */
+.journey-recap-strip--b-mobile {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .journey[data-version="b"] .journey-report-sub {
+    display: none !important;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .journey[data-version="b"] .journey-recap-strip--b-mobile:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 18px;
+    margin-top: 18px;
+    margin-bottom: 0;
+  }
+
+  .journey[data-version="b"] .journey-recap-strip--b-mobile .journey-recap-facts {
+    display: block;
+    font-size: var(--fs-caption-sm);
+    line-height: var(--lh-1-45);
+    color: var(--ink-2);
+  }
+
+  .journey[data-version="b"] .journey-recap-strip--b-mobile .journey-recap-actions {
+    align-self: stretch;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding-block: 0;
+  }
+
+  .journey[data-version="b"] .journey-results,
+  .journey[data-version="b"] .journey-offers {
+    margin-top: 0;
+  }
+}
+
+.journey-callout--cover {
+  align-items: center;
+  gap: 16px;
+}
+
+.journey-callout-face--blank {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-chip);
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+.journey-callout-title {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.journey-callout-title strong {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.journey-callout-copy {
+  margin: 6px 0 0;
+  font-size: var(--fs-caption-sm);
+  line-height: var(--lh-1-45);
+  color: var(--muted);
+  max-width: 46em;
+}
+
+.journey-callout-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  margin-inline-start: auto;
+  text-align: right;
+}
+
+.journey-callout-meta {
+  margin: 0;
+  font-size: var(--fs-caption-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.journey-callout-compare {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--fs-caption-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.journey-callout-compare:hover {
+  background: color-mix(in srgb, var(--accent) 6%, var(--raised));
+}
+
+.journey-callout-explore {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--fs-caption-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.journey-callout-explore:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .journey-callout--cover {
+    flex-wrap: wrap;
+  }
+
+  .journey-callout-actions {
+    margin-inline-start: 66px;
+    width: calc(100% - 66px);
+    min-width: 0;
+  }
+}
+
+.journey-offer-fact-label:has(.journey-offer-fact-info) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.journey-offer-fact-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: help;
+  flex: none;
+}
+
+.journey-offer-fact-info:hover,
+.journey-offer-fact-info:focus-visible {
+  color: var(--ink);
+}
+
+.journey-offer-fact-info:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.journey-offer-headline,
+.journey-offer-copy,
+.journey-offer-bullets {
+  max-width: none;
+}
+
+.journey-offer-bullets {
+  margin: 12px 0 0;
+  padding: 0 0 0 1.15em;
+  list-style: disc;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-1-625);
+  color: var(--ink-2);
+}
+
+.journey-offer-bullets li + li {
+  margin-top: 6px;
+}
+
+/* CTA under copy/bullets, full width within card margins */
+.journey-offer-body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.journey-offer-main,
+.journey-offer-side {
+  width: 100%;
+  min-width: 0;
+}
+
+.journey-offer-side {
+  border-inline-start: none;
+  padding-inline-start: 0;
+  align-items: stretch;
+}
+
+.journey-offer-side > .journey-verdict-go {
+  margin-top: 4px;
+  width: 100%;
+}
+
+.journey-offer-side .btn {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .journey-offer-main,
+  .journey-offer-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .journey-offer-body .journey-offer-logo,
+  .journey-offer-body .journey-offer-chip {
+    grid-area: auto;
+  }
+}
+
+/* Desktop: tips below offers, horizontal band; keep left-rail visual (no card chrome) */
+@media (min-width: 1001px) {
+  .journey-results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .journey-results-main,
+  .journey-tips {
+    grid-area: auto;
+  }
+
+  .journey-tips {
+    display: grid;
+    grid-template-columns: minmax(160px, 210px) minmax(0, 1fr) minmax(200px, 260px);
+    align-items: start;
+    column-gap: 40px;
+    row-gap: 0;
+    margin-top: 0;
+    padding: 6px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .journey-tips-head {
+    min-width: 0;
+  }
+
+  .journey-tips-title br,
+  .journey-tips-lead br {
+    display: none;
+  }
+
+  .journey-tips-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 28px;
+    margin: 0;
+    align-self: start;
+    padding-top: 4px;
+  }
+
+  .journey-tips-foot {
+    border-top: 0;
+    border-left: 1px solid var(--choice-stroke);
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 32px;
+  }
+
+  .journey-tips .journey-stage-banner[data-seat="report"] {
+    display: none;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .journey-tips {
+    grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+    row-gap: 28px;
+  }
+
+  .journey-tips-foot {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--choice-stroke);
+    margin-top: 0;
+    padding-left: 0;
+    padding-top: 32px;
+  }
+}
+
+/* Cap report/offers column (product cards) at 800px */
+.journey-report {
+  --journey-report-max: 800px;
+}
+
+/* Match all offer Continue CTAs to the lead (blue) button */
+.journey .journey-offer .btn.primary {
+  background: var(--headline-accent);
+  border-color: var(--headline-accent);
+}
+
+.journey .journey-offer .btn.primary:hover {
+  background: color-mix(in srgb, var(--headline-accent) 88%, var(--ink));
+  filter: none;
+}
+
+/* Match-results card content: name left / logo right, shared copy */
+.journey-offer-brandrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.journey-offer-name {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--fs-headline-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  letter-spacing: var(--ls-m15);
+  color: var(--ink);
+}
+
+.journey-offer-brandrow .journey-offer-logo {
+  flex: none;
+  margin: 0;
+}
+
+.journey-offer-copy {
+  margin: 14px 0 0;
+  max-width: none;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-1-625);
+  color: var(--ink-2);
+}
+
+.journey-offer-copy strong {
+  display: block;
+  margin-top: 2px;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
