@@ -6,17 +6,16 @@
   <meta name="description" content="Answer a few questions about you, your car and how you drive, and we'll match you to the insurer that suits your situation.">
   <link rel="stylesheet" href="css/a.css">
   <link rel="stylesheet" href="css/b.css">
-  <link rel="stylesheet" href="css/ab.css?v=35">
+  <link rel="stylesheet" href="css/ab.css?v=37">
 </head>
 <body>
-  <div class="journey" data-version="final">
+  <div class="journey" data-version="a">
     <div class="journey-chrome">
       <div class="journey-version-bar" role="group" aria-label="Results version">
         <span class="journey-version-label">Version</span>
-        <div class="journey-version-toggle" role="radiogroup" aria-label="Choose version A, B, or Final">
-          <button type="button" role="radio" data-set-version="a" aria-checked="false" tabindex="-1">A</button>
+        <div class="journey-version-toggle" role="radiogroup" aria-label="Choose version A or B">
+          <button type="button" role="radio" data-set-version="a" aria-checked="true" tabindex="0">A</button>
           <button type="button" role="radio" data-set-version="b" aria-checked="false" tabindex="-1">B</button>
-          <button type="button" role="radio" data-set-version="final" aria-checked="true" tabindex="0">Final</button>
         </div>
       </div>
       <header class="journey-head">
@@ -44,42 +43,6 @@
                 </h1>
               </div>
             </header>
-
-            <div class="journey-report-sub">
-              <section class="journey-callout has-portrait" data-show-version="a" data-hide-on-final="" aria-label="Good to know" hidden="">
-                <img class="journey-callout-face" src="images/specialists/mechanic.webp" width="52" height="52" alt="A mechanic photographed in a workshop.">
-                <div class="journey-callout-body">
-                  <div class="journey-callout-label">Good to know</div>
-                  <div class="journey-callout-lines">
-                    <div class="journey-callout-line"><span>Matched to your answers: your car is financed, and lenders usually require collision and comprehensive. Each insurer confirms your coverage and final price.</span></div>
-                  </div>
-                </div>
-                <div class="journey-report-status" role="status">
-                  <span class="journey-report-status-mark" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                  </span>
-                  <span>
-                    <strong>Your comparison is ready.</strong>
-                    <span>Choose your insurer. Get your quote.</span>
-                  </span>
-                </div>
-              </section>
-              <section class="journey-callout has-portrait journey-callout--cover" data-show-version="b" hidden="" aria-label="We compared every insurer at">
-                <img class="journey-callout-face" src="images/specialists/mechanic.webp" width="52" height="52" alt="A mechanic photographed in a workshop.">
-                <div class="journey-callout-body">
-                  <div class="journey-callout-label">We compared every insurer at</div>
-                  <p class="journey-callout-title"><strong>Standard coverage</strong></p>
-                  <p class="journey-callout-copy">Matched to your answers: your car is financed, and lenders usually require collision and comprehensive. Each insurer confirms your coverage and final price.</p>
-                </div>
-                <div class="journey-callout-actions">
-                  <p class="journey-callout-meta">Liability limits 50/100/50 · $1,000 deductible</p>
-                  <button type="button" class="journey-callout-explore" data-open-coverage="">
-                    Explore coverage
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-                  </button>
-                </div>
-              </section>
-            </div>
 
             <dialog id="coverage-dialog" class="journey-cov-dialog" aria-labelledby="coverage-title">
               <div class="journey-cov-sheet">
@@ -125,15 +88,18 @@
                             <h2 class="journey-offer-name">Progressive</h2>
                             <img class="journey-offer-logo" width="454" height="55" alt="Progressive" src="images/partners/progressive.svg" style="height: 25px">
                           </div>
-                          <p class="journey-offer-copy">
-                            You’re a match based on the information you provided!
-                            <strong>Click continue to view your personalized rates.</strong>
-                          </p>
+                          <p class="journey-offer-headline">Allstate Drivers who switch &amp; Save w/ Progressive Save $1,011 on avg.</p>
+                          <ul class="journey-offer-bullets">
+                            <li>Get a customized quote today and see if you could save</li>
+                            <li>Fast, easy and reliable customer service available 24 hours a day</li>
+                            <li>Trusted by millions of drivers to insure what’s important</li>
+                          </ul>
                         </div>
                         <div class="journey-offer-side">
                           <div class="journey-verdict-go">
                             <button type="button" class="btn primary w-full justify-center" data-quote="Progressive">
-                              Continue
+                              <span data-show-version="a">Continue</span>
+                              <span data-show-version="b" hidden="">Get my quote</span>
                               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                             </button>
                           </div>
@@ -149,15 +115,19 @@
                             <h2 class="journey-offer-name">FinanceBuzz</h2>
                             <img class="journey-offer-logo" width="656" height="141" alt="FinanceBuzz" src="images/partners/financebuzz.png" style="height: 32px">
                           </div>
-                          <p class="journey-offer-copy">
-                            You’re a match based on the information you provided!
-                            <strong>Click continue to view your personalized rates.</strong>
-                          </p>
+                          <p class="journey-offer-headline">Get Your Free Online Quote (Colorado)</p>
+                          <ul class="journey-offer-bullets">
+                            <li>Colorado drivers could save up to $830/year</li>
+                            <li>Get your personalized quote for savings</li>
+                            <li>Buy online or over the phone with an agent</li>
+                            <li>Check your match, you may be surprised</li>
+                          </ul>
                         </div>
                         <div class="journey-offer-side">
                           <div class="journey-verdict-go">
                             <button type="button" class="btn primary w-full justify-center" data-quote="FinanceBuzz">
-                              Continue
+                              <span data-show-version="a">Continue</span>
+                              <span data-show-version="b" hidden="">Get my quote</span>
                               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                             </button>
                           </div>
@@ -214,7 +184,7 @@
       <p class="journey-foot-legal">Forbes Advisor is not a licensed insurance agency. Insurance offerings are provided by CompareCoverage, NPN 20753534 and CA License # 6011227.</p>
     </footer>
   </div>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 
 
 </body></html>

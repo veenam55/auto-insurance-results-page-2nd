@@ -3,7 +3,7 @@
   const versionToggle = document.querySelector(".journey-version-toggle");
 
   function setVersion(version) {
-    if (!journey || !versionToggle || (version !== "a" && version !== "b" && version !== "final")) return;
+    if (!journey || !versionToggle || (version !== "a" && version !== "b")) return;
     journey.dataset.version = version;
     versionToggle.querySelectorAll("[data-set-version]").forEach((button) => {
       const on = button.getAttribute("data-set-version") === version;
@@ -11,14 +11,7 @@
       button.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll("[data-show-version]").forEach((panel) => {
-      const panelVersion = panel.getAttribute("data-show-version");
-      // Final uses A design/content, except panels marked data-hide-on-final
-      const show =
-        panelVersion === version ||
-        (version === "final" &&
-          panelVersion === "a" &&
-          !panel.hasAttribute("data-hide-on-final"));
-      panel.hidden = !show;
+      panel.hidden = panel.getAttribute("data-show-version") !== version;
     });
     try {
       const url = new URL(window.location.href);
@@ -35,7 +28,7 @@
       setVersion(button.getAttribute("data-set-version"));
     });
     const initialVersion = new URLSearchParams(window.location.search).get("v");
-    setVersion(initialVersion === "b" || initialVersion === "final" ? initialVersion : "a");
+    setVersion(initialVersion === "b" ? "b" : "a");
   }
 
   const match = document.getElementById("match-screen");

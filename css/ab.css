@@ -52,11 +52,6 @@
   cursor: pointer;
 }
 
-.journey-version-toggle [data-set-version="final"] {
-  min-width: 52px;
-  padding-inline: 12px;
-}
-
 .journey-version-toggle button[aria-checked="true"] {
   background: var(--raised);
   color: var(--ink);
@@ -86,13 +81,11 @@
 }
 
 @media (min-width: 641px) {
-  .journey[data-version="a"] .journey-offers-explore,
-  .journey[data-version="final"] .journey-offers-explore {
+  .journey[data-version="a"] .journey-offers-explore {
     display: inline-flex;
   }
 
-  .journey[data-version="a"] .journey-recap-strip,
-  .journey[data-version="final"] .journey-recap-strip {
+  .journey[data-version="a"] .journey-recap-strip {
     display: none;
   }
 
@@ -154,28 +147,20 @@
   }
 }
 
-/* Final — hide empty report-sub when Good to know callout is removed */
-.journey[data-version="final"] .journey-report-sub {
-  display: none;
-}
-
 /* Version A — mobile recap strip sits below offer cards */
 @media (max-width: 640px) {
-  .journey[data-version="a"] .journey-recap-strip,
-  .journey[data-version="final"] .journey-recap-strip {
+  .journey[data-version="a"] .journey-recap-strip {
     padding-block: 18px;
     margin-top: 18px;
     margin-bottom: 0;
     align-items: stretch;
   }
 
-  .journey[data-version="a"] .journey-recap-facts:empty,
-  .journey[data-version="final"] .journey-recap-facts:empty {
+  .journey[data-version="a"] .journey-recap-facts:empty {
     display: none;
   }
 
-  .journey[data-version="a"] .journey-recap-actions,
-  .journey[data-version="final"] .journey-recap-actions {
+  .journey[data-version="a"] .journey-recap-actions {
     align-self: stretch;
     align-items: center;
     justify-content: flex-start;
@@ -189,26 +174,13 @@
     display: none;
   }
 
-  .journey[data-version="a"] .journey-results,
-  .journey[data-version="final"] .journey-results {
+  .journey[data-version="a"] .journey-results {
     margin-top: 0;
   }
 
-  .journey[data-version="a"] .journey-offers,
-  .journey[data-version="final"] .journey-offers {
+  .journey[data-version="a"] .journey-offers {
     margin-top: 0;
   }
-}
-
-/* Version B — coverage callout (desktop) */
-.journey[data-version="b"] .journey-report-sub {
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-}
-
-.journey[data-version="b"] .journey-report-sub .journey-callout {
-  margin-bottom: 0;
 }
 
 /* B mobile uses A-style recap strip instead of the desktop callout */
@@ -217,13 +189,6 @@
 }
 
 @media (max-width: 640px) {
-  .journey[data-version="b"] .journey-report-sub {
-    display: none !important;
-    border: 0;
-    margin: 0;
-    padding: 0;
-  }
-
   .journey[data-version="b"] .journey-recap-strip--b-mobile:not([hidden]) {
     display: flex !important;
     flex-direction: column;
@@ -252,116 +217,6 @@
   .journey[data-version="b"] .journey-results,
   .journey[data-version="b"] .journey-offers {
     margin-top: 0;
-  }
-}
-
-.journey-callout--cover {
-  align-items: center;
-  gap: 16px;
-}
-
-.journey-callout-face--blank {
-  display: block;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--r-chip);
-  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
-}
-
-.journey-callout-title {
-  margin: 0;
-  font-size: var(--fs-caption);
-  line-height: var(--lh-body);
-  color: var(--muted);
-}
-
-.journey-callout-title strong {
-  font-weight: var(--fw-bold);
-  color: var(--ink);
-}
-
-.journey-callout-copy {
-  margin: 6px 0 0;
-  font-size: var(--fs-caption-sm);
-  line-height: var(--lh-1-45);
-  color: var(--muted);
-  max-width: 46em;
-}
-
-.journey-callout-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 8px;
-  flex: none;
-  margin-inline-start: auto;
-  text-align: right;
-}
-
-.journey-callout-meta {
-  margin: 0;
-  font-size: var(--fs-caption-sm);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.journey-callout-compare {
-  appearance: none;
-  -webkit-appearance: none;
-  margin: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: var(--r-control);
-  background: var(--raised);
-  color: var(--accent);
-  font-family: inherit;
-  font-size: var(--fs-caption-sm);
-  font-weight: var(--fw-bold);
-  line-height: 1.2;
-  padding: 10px 16px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.journey-callout-compare:hover {
-  background: color-mix(in srgb, var(--accent) 6%, var(--raised));
-}
-
-.journey-callout-explore {
-  appearance: none;
-  -webkit-appearance: none;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-family: inherit;
-  font-size: var(--fs-caption-sm);
-  font-weight: var(--fw-bold);
-  line-height: 1.2;
-  padding: 0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-
-.journey-callout-explore:hover {
-  color: var(--ink);
-}
-
-@media (max-width: 900px) {
-  .journey-callout--cover {
-    flex-wrap: wrap;
-  }
-
-  .journey-callout-actions {
-    margin-inline-start: 66px;
-    width: calc(100% - 66px);
-    min-width: 0;
   }
 }
 
@@ -443,7 +298,6 @@
 }
 
 @media (max-width: 640px) {
-  .journey-offer-main,
   .journey-offer-side {
     display: flex;
     flex-direction: column;
@@ -528,9 +382,9 @@
   }
 }
 
-/* Cap report/offers column (product cards) at 800px */
+/* Product cards: wide enough for logo ↔ headline breathing room */
 .journey-report {
-  --journey-report-max: 800px;
+  --journey-report-max: 960px;
 }
 
 /* Match all offer Continue CTAs to the lead (blue) button */
@@ -544,16 +398,21 @@
   filter: none;
 }
 
-/* Match-results card content: name left / logo right, shared copy */
+/* Name + headline + bullets in left column; logo in right with clear gap */
+.journey-offer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 36px;
+  align-items: start;
+}
+
 .journey-offer-brandrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
+  display: contents;
 }
 
 .journey-offer-name {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0;
   font-family: var(--sans);
   font-size: var(--fs-headline-sm);
@@ -564,8 +423,32 @@
 }
 
 .journey-offer-brandrow .journey-offer-logo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
   flex: none;
   margin: 0;
+  max-width: 180px;
+}
+
+.journey-offer-headline {
+  grid-column: 1;
+  margin-top: 12px;
+}
+
+.journey-offer-bullets,
+.journey-offer-copy {
+  grid-column: 1;
+}
+
+@media (max-width: 640px) {
+  .journey-offer-main {
+    column-gap: 20px;
+  }
+
+  .journey-offer-brandrow .journey-offer-logo {
+    max-width: 140px;
+  }
 }
 
 .journey-offer-copy {
